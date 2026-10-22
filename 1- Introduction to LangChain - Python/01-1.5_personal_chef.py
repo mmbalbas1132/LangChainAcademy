@@ -1,5 +1,5 @@
 # =====================================================================
-# 1. IMPORTACIONES Y CONFIGURACIÓN INICIAL
+# 1. IMPORTACIONES Y CONFIGURACIÓN INICIAL -
 # =====================================================================
 
 # dotenv se usa para cargar variables de entorno (como las API Keys) desde el archivo .env
