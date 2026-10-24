@@ -27,6 +27,11 @@ import sys
 from pathlib import Path
 from typing import List, Optional
 
+# En Windows la consola puede no admitir los emojis o símbolos que a veces
+# devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 # Carpeta raíz del curso = carpeta donde está este archivo.
 RAIZ = Path(__file__).resolve().parent
 

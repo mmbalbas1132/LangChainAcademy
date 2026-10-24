@@ -7,7 +7,7 @@
 > **Curso:** *Introduction to LangChain - Python* (LangChain Academy) · **Módulo 1**
 > **Qué es este documento:** una reorganización *práctica* del documento `01-Modulo-1-Create-Agent.md` (que se conserva intacto en `_archivo/transcripciones-originales/` con las transcripciones completas).
 > **Fuentes:** transcripciones oficiales del curso, notebooks del repositorio `langchain-ai/lca-lc-foundations` y, donde se indica con 📘, la documentación oficial de LangChain (`docs.langchain.com`).
-> **Idioma del código:** los comentarios y docstrings están en español; los *prompts* y mensajes enviados al modelo se dejan en inglés, tal como en el curso, para que coincidan con los notebooks.
+> **Idioma del código:** comentarios, docstrings, *prompts* y mensajes al modelo están en español de España (en el curso original los *prompts* están en inglés; se han traducido para que todo se ejecute en español).
 
 ---
 
@@ -1525,6 +1525,11 @@ from tavily import TavilyClient
 # Carga OPENAI_API_KEY, TAVILY_API_KEY y (opcional) las variables LANGSMITH_*
 # del archivo .env. Si LANGSMITH_TRACING=true, las ejecuciones se trazan solas.
 load_dotenv()
+
+# En Windows la consola puede no admitir los emojis o símbolos que a veces
+# devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # Carpeta raíz del curso (contiene resources/ e img/). Los ejemplos viven en
 # subcarpetas, así que se calcula desde la ubicación de ESTE archivo: funciona

@@ -46,6 +46,11 @@ from tavily import TavilyClient
 # del archivo .env. Si LANGSMITH_TRACING=true, las ejecuciones se trazan solas.
 load_dotenv()
 
+# En Windows la consola puede no admitir los emojis o símbolos que a veces
+# devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 # Carpeta raíz del curso (contiene resources/ e img/). Los ejemplos viven en
 # subcarpetas, así que se calcula desde la ubicación de ESTE archivo: funciona
 # igual lo ejecutes desde donde lo ejecutes.

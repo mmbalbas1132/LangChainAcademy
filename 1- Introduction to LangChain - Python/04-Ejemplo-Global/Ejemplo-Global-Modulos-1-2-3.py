@@ -63,6 +63,11 @@ from dotenv import load_dotenv
 # Si LANGSMITH_TRACING=true, TODAS las ejecuciones se trazan automáticamente.
 load_dotenv()
 
+# En Windows la consola puede no admitir los emojis o símbolos que a veces
+# devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 # -----------------------------------------------------------------------------
 # Arreglo para Windows (Módulo 2, Lección 1): los servidores MCP por stdio lanzan
 # subprocesos y necesitan el ProactorEventLoop.

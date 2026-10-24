@@ -59,6 +59,11 @@ from langgraph.types import Command
 
 load_dotenv()  # OPENAI_API_KEY, TAVILY_API_KEY, ANTHROPIC_API_KEY, LANGSMITH_*
 
+# En Windows la consola puede no admitir los emojis o símbolos que a veces
+# devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 MODELO = "gpt-5-nano"           # modelo estándar: barato y eficiente
 MODELO_RESUMEN = "gpt-4o-mini"  # modelo que redacta los resúmenes (como en el curso)
 

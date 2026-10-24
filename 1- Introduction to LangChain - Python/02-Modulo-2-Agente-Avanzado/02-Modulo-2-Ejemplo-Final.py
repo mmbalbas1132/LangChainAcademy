@@ -45,6 +45,11 @@ from dotenv import load_dotenv
 
 load_dotenv()  # OPENAI_API_KEY, TAVILY_API_KEY, LANGSMITH_* ...
 
+# En Windows la consola puede no admitir los emojis o símbolos que a veces
+# devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 # =============================================================================
 # 0. ARREGLO PARA WINDOWS (Lección 1.3)
 # =============================================================================

@@ -7,7 +7,7 @@
 > **Curso:** *Introduction to LangChain - Python* (LangChain Academy) · **Módulo 2**
 > **Qué es este documento:** reorganización *práctica* de `02-Modulo-2-Agente-Avanzado.md` (que se conserva intacto en `_archivo/transcripciones-originales/` con las transcripciones completas).
 > **Fuentes:** transcripciones oficiales, notebooks de `langchain-ai/lca-lc-foundations` (`notebooks/module-2/`) y, donde se indica con 📘, la documentación oficial de LangChain.
-> **Idioma del código:** comentarios y docstrings en español; *prompts* y mensajes al modelo en inglés, como en el curso.
+> **Idioma del código:** comentarios, docstrings, *prompts* y mensajes al modelo están en español de España (en el curso original los *prompts* están en inglés; se han traducido para que todo se ejecute en español).
 > **Requisito previo:** haber estudiado el [Módulo 1](../01-Modulo-1-Create-Agent/01-Modulo-1-Create-Agent-ESTUDIO.md).
 
 ---
@@ -1452,6 +1452,11 @@ from typing import Any, Dict, List
 from dotenv import load_dotenv
 
 load_dotenv()  # OPENAI_API_KEY, TAVILY_API_KEY, LANGSMITH_* ...
+
+# En Windows la consola puede no admitir los emojis o símbolos que a veces
+# devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 # =============================================================================
 # 0. ARREGLO PARA WINDOWS (Lección 1.3)

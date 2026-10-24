@@ -80,7 +80,7 @@
 
 | Requisito | Detalle |
 |---|---|
-| **Python** | `>=3.12, <3.14` (versión que pide el curso) |
+| **Python** | `>=3.12, <3.14` según el curso (tu entorno compartido usa 3.14; ver 4.1) |
 | **Cuenta de OpenAI** | De pago, aunque el coste del curso es pequeño. Modelo principal: **`gpt-5-nano`** (muy barato) |
 | **Cuenta de Tavily** | Búsqueda web, con nivel gratuito → `TAVILY_API_KEY` |
 | Opcional · Anthropic / Google | Solo se usan una vez en el Módulo 1 (L1) y como «modelo grande» opcional del ejemplo global |
@@ -94,46 +94,45 @@
 
 ## 4. Puesta en marcha (5 pasos)
 
-### 4.1 Crear el entorno virtual e instalar dependencias
+### 4.1 Entorno virtual (compartido en la raíz de `LangChainAcademy`)
 
+📁 Esta carpeta cuelga de `LangChainAcademy/`, que ya tiene un **entorno virtual compartido** (`LangChainAcademy/.venv`, Python 3.14 en Windows) y un **`.env` compartido** para todos los cursos. **No hace falta crear otros**: actívalo y completa lo que falte.
+
+```powershell
+# Desde la carpeta de este curso, en PowerShell (Windows)
+..\.venv\Scripts\Activate.ps1          # en CMD: ..\.venv\Scripts\activate.bat
+
+# Instala/actualiza lo que necesita este curso (añade p. ej. langchain-community, pypdf…)
+pip install -r requirements.txt
+```
 ```bash
-# Desde la carpeta raíz del curso
-python -m venv .venv
-
-# Activar el entorno
-.venv\Scripts\activate            # Windows (PowerShell / CMD)
-source .venv/bin/activate         # Linux / macOS
-
+# Linux / macOS / WSL
+source ../.venv/bin/activate
 pip install -r requirements.txt
 ```
 
-💻 Alternativa con `uv`: `uv venv` y después `uv pip install -r requirements.txt`.
+⚠️ El curso declara Python `>=3.12, <3.14`. Tu entorno usa 3.14: `langchain 1.4.x` y el resto de paquetes principales instalan en él, pero si algún paquete diera problemas de compatibilidad, crea un entorno con Python 3.13 (`py -3.13 -m venv .venv313`).
 
-### 4.2 Crear el `.env`
+💻 Si quisieras un entorno **solo para este curso**: `python -m venv .venv` dentro de esta carpeta y el mismo `pip install -r requirements.txt`. Alternativa con `uv`: `uv venv` y `uv pip install -r requirements.txt`.
 
-```powershell
-Copy-Item .env.example .env       # Windows (PowerShell)
-```
-```bash
-cp .env.example .env              # Linux / macOS
-```
+### 4.2 Claves (`.env`)
 
-Edita `.env` y rellena como mínimo `OPENAI_API_KEY` y `TAVILY_API_KEY`:
+Las claves viven en **un único `.env`** en la raíz de `LangChainAcademy/` (ya lo tienes; está ignorado por git). Todos los ejemplos llaman a `load_dotenv()`, que busca el `.env` **hacia arriba** desde la ubicación del propio script, así que lo encuentran desde cualquier subcarpeta.
+
+Para este curso necesitas, como mínimo:
 
 ```dotenv
-# Obligatorias
-OPENAI_API_KEY='tu_clave_de_openai'
-TAVILY_API_KEY='tu_clave_de_tavily'
+OPENAI_API_KEY=...        # obligatoria
+TAVILY_API_KEY=...        # obligatoria (búsqueda web)
 
 # Opcionales
-ANTHROPIC_API_KEY='tu_clave_de_anthropic'
-GOOGLE_API_KEY='tu_clave_de_google'
-LANGSMITH_API_KEY='tu_clave_de_langsmith'
-LANGSMITH_PROJECT=lca-lc-foundation
-# LANGSMITH_TRACING=true
+ANTHROPIC_API_KEY=...     # modelo «grande» del ejemplo global (si falta, se usa el estándar)
+GOOGLE_API_KEY=...        # solo Módulo 1, Lección 1
+LANGSMITH_API_KEY=...     # trazas
+LANGSMITH_TRACING=true    # actívalo solo si hay clave válida
 ```
 
-🎓 Todos los ejemplos llaman a `load_dotenv()`, que busca el `.env` **hacia arriba** desde la ubicación del propio script: un único `.env` en la raíz sirve para todas las subcarpetas.
+📁 `.env.example` (en esta carpeta) es solo una **plantilla de referencia** con las variables del curso; úsala únicamente si montas el entorno desde cero (cópiala como `.env`). La configuración general de todos los cursos (claves, regiones de LangSmith, DeepSeek…) está en [`../Configuracion-inicial-de-entornos.md`](../Configuracion-inicial-de-entornos.md).
 
 ### 4.3 Comprobar los recursos
 
@@ -215,9 +214,9 @@ python 04-Ejemplo-Global/Ejemplo-Global-Modulos-1-2-3.py concierge              
 
 ## 7. Lista de comprobación
 
-- [ ] Entorno virtual creado y activado
+- [ ] Entorno virtual compartido activado (`..\.venv`)
 - [ ] `pip install -r requirements.txt` sin errores
-- [ ] `.env` creado con `OPENAI_API_KEY` y `TAVILY_API_KEY`
+- [ ] `.env` de la raíz con `OPENAI_API_KEY` y `TAVILY_API_KEY`
 - [ ] `python verificar_entorno.py` sin errores (❌)
 - [ ] `Chinook.db` y el PDF en `resources/`
 - [ ] Vídeos de bienvenida y de setup vistos en la plataforma
