@@ -8,7 +8,7 @@
 | Orden | Curso | Tipo | Estado | Módulos | Notas |
 |---|---|---|---|---|---|
 | — | 1- Introduction to LangChain - Python | modelo | 🧪 | 3/3 + global | Referencia. Pendiente solo la prueba con claves reales. |
-| 1 | 2- Quickstart - LangChain Essentials - Python | A | ⬜ | 0/1 | Un módulo: el ejemplo del módulo es el global. |
+| 1 | 2- Quickstart - LangChain Essentials - Python | A | 🧪 | 1/1 | Estandarizado (guía + Ejemplo-Final + Bienvenida + requirements/.env.example/verificar_entorno). Sin Ejemplo-Global (un solo módulo). Añadido `sql_db.py` en la raíz (helper oficial, sustituye a langchain-community). Probado con modelo simulado y servidores MCP reales; NO probado con clave real, Python 3.14/Windows ni Studio. Aviso: el curso pide Python <3.14. |
 | 2 | 5- Quickstart - LangGraph Essentials - Python | A | ⬜ | 0/1 | Un módulo. |
 | 3 | 4- Introduction to LangGraph - Python | A | ⬜ | 0/6 | Studio por carpeta; Tavily (módulo 4). |
 | 4 | 7- Introduction to Deep Agents | A | ⬜ | 0/6 | WSL. Hay `07-Ejemplos-propios-en-espanol-con-DeepSeek.md` (del usuario). |

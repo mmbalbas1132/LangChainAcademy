@@ -1,0 +1,45 @@
+# =============================================================================
+# Dependencias para ejecutar TODOS los ejemplos de esta carpeta
+# Versiones mínimas tomadas del pyproject.toml del curso
+# (langchain-ai/lca-langchainV1-essentials, carpeta python/).
+# Python del curso: >=3.11, <3.14
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)   |   source .venv/bin/activate  (Linux/macOS)
+#   pip install -r requirements.txt
+#
+# Probado con: langchain 1.4.7, langchain-core 1.7.0, langgraph 1.2.17,
+#              langchain-mcp-adapters 0.3.2, mcp 1.30.0 (Python 3.13).
+# Nota: NO hace falta langchain-community (el curso usa sql_db.py).
+# =============================================================================
+
+# --- Núcleo de LangChain / LangGraph -----------------------------------------
+langchain>=1.3.10
+langchain-core>=1.4.0
+langchain-openai>=1.1.14
+langgraph>=1.0.0
+
+# --- Base de datos SQL (la usa sql_db.py) ------------------------------------
+sqlalchemy>=2.0
+
+# --- MCP (Lección 5) -----------------------------------------------------------
+langchain-mcp-adapters
+# El curso fija mcp<2 para mcp-server-time; el ejemplo final usa FastMCP de mcp.
+mcp>=1.21.1,<2
+# Base de datos de zonas horarias: Windows no la trae y el servidor MCP propio
+# del ejemplo final la necesita (en Linux/macOS no se instala).
+tzdata; sys_platform == "win32"
+
+# --- Utilidades ------------------------------------------------------------------
+python-dotenv>=1.2.0
+
+# --- Studio (depurador visual; opcional) -----------------------------------------
+langgraph-cli[inmem]>=0.4.0
+
+# --- Otros proveedores de modelos (opcionales) -----------------------------------
+langchain-anthropic>=1.4.6
+# DeepSeek (tu configuración habitual); requiere DEEPSEEK_API_KEY:
+# langchain-deepseek
+
+# --- Solo si quieres ejecutar los notebooks originales del curso -----------------
+# jupyter>=1.0.0
