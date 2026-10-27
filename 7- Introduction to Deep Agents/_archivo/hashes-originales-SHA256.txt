@@ -1,0 +1,10 @@
+228fcec680a038e04a8113a04c27e1a594b1665e17436880bbd644aaa75d9e3c  00-Bienvenida-y-preparacion.md
+0dffae3723988d30da0e976cfcdd9debb6550e719579c33f10dc407bd20cf8f0  01-Modulo-1-Construyendo-un-Deep-Agent.md
+e5c355a280f38c5f13a5bf4df58c3f5fe5ae8949623d814f9c364f23cbf2fb30  02-Modulo-2-Entorno-de-Ejecucion.md
+6cea32a5ae22cf5e328cc11b84aac608da941dc72e6f69ddb62542c4b11f099d  03-Modulo-3-Gestion-de-Contexto.md
+842348db9f5ca2a6e77541b487780e8f53d2aca9bfa7d48253dc0d2476dbc894  04-Modulo-4-Subagentes.md
+e9fd72a2f25959b00e3ea5e7af32078e4a06b3d5ebf351396fe583d0575b36bd  05-Modulo-5-Proyecto-Final-Asistente-de-Ventas.md
+d0ff3af717d24e377812717191e9cf07456c9dbb2b869a32076a04593a531349  06-Modulo-6-Managed-Deep-Agents.md
+d7b9d34e3557af69ce0cbfe8184db2de061efcaf48b17d9786978106579fbed2  07-Ejemplos-propios-en-espanol-con-DeepSeek.md
+0ee5684bda4c219eb975b4df73654237aa031b6ed04a1c751d98074a80ed21bf  90-Resumen-con-ejemplos.md
+f4152b8776442c9a9b6a406f96b98737c90f89270b3a5334586bcecfd04bfcb3  91-Codigo-del-curso.md

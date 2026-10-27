@@ -85,7 +85,7 @@ Imita su **estética**: leyenda de iconos, tablas, mapas ASCII, bloques `🎓 / 
 | 17 | dcode Essentials | B | Herramienta CLI + app de práctica; WSL. |
 | 18 | LCAE Practice Exam | D | Examen: guía y plan de estudio. |
 
-**Orden recomendado:** 2 → 5 → 4 → 7 → 8 → 9 → 10 → 11 → 12 → 13 → 14 → 15 → 17 → 16 → 18.
+**Orden recomendado (revisado el 26-10-2026; razones en `ORDEN-Y-RESUMEN-DE-CURSOS.md`):** 2 → 5 → 4 → 8 → 9 → 7 → 17 → 10 → 11 → 12 → 13 → 14 → 15 → 16 → 18.
 
 **Tipos:**
 

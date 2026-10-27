@@ -1331,7 +1331,7 @@ print(response["messages"][-1].content)
  1) archivo .py con el agente  ─►  2) langgraph.json que lo apunta  ─►  3) langgraph dev
 ```
 
-**Paso 1 · Un archivo `.py` con el agente** (los notebooks no sirven para Studio). El archivo del curso es `1.5_personal_chef.py`:
+**Paso 1 · Un archivo `.py` con el agente** (los notebooks no sirven para Studio). El archivo del curso es `Personal_Chef.py`:
 
 ```python
 """Agente Personal Chef como módulo Python, para servirlo con LangSmith Studio."""

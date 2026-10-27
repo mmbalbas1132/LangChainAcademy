@@ -1,0 +1,9 @@
+b0417fc6fa8bc19592716f6197ad235987cb2c89c6598e3fb4f7e4ff3f6ff569  00-Bienvenida-y-preparacion.md
+2879c62d5ac6e1e5f564a7cc31c4381d01d4186f8b20ed72d349dc67e1fe3090  01-Modulo-1-Introduccion.md
+58e563e4c87208ece72e5611862922d566df3df6212d2ae6e89c9c33eb1511cc  02-Modulo-2-Estado-y-Memoria.md
+254900362b0caaaaedc3d8cf246b7760c4c3db8d7f84031224eff2899ae2001d  03-Modulo-3-UX-y-Human-in-the-Loop.md
+888b8a5b3544d3733dcff50317ae29676293971071fc6046227a5653afe5d0e5  04-Modulo-4-Construyendo-tu-Asistente.md
+c1207629970c00e076a39d582b770ce14914a16735d93c6f094cf7a795d99852  05-Modulo-5-Memoria-a-Largo-Plazo.md
+0e49df587933f0cc292f3862df3244b9b11c3f3ec0459560f2ce26dd706c2d69  06-Modulo-6-Despliegue.md
+e02d68e8ce46c05fb86afff2511d907e022529162dfde599f18d84a9ab465f2b  90-Resumen-con-ejemplos.md
+0cad3fe6cb843a9066bbc35d0b562997ae95d4dd4c7d535a1f6979238ed271bb  91-Codigo-del-curso.md
