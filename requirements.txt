@@ -1,0 +1,56 @@
+deepagents>=0.7.0                   # probado con 0.7.32 (el curso fija la 0.7.0)
+langchain-anthropic>=1.0.0     # supervisor e investigadores (claude-sonnet-4-6)
+langchain-anthropic>=1.4.6
+langchain-anthropic>=1.7.6          # modelo por defecto del curso (Anthropic)
+langchain-community>=0.4.1
+langchain-core>=1.0.0
+langchain-core>=1.4.0
+langchain-google-genai>=3.1.0
+langchain-mcp-adapters
+langchain-mcp-adapters>=0.1.11
+langchain-mcp-adapters>=0.1.13
+langchain-mcp-adapters>=0.3.2
+langchain-openai>=1.0.0
+langchain-openai>=1.0.0        # scoping, resumen, compresión, informe y jueces
+langchain-openai>=1.1.14
+langchain-openai>=1.1.14             # ChatOpenAI: el modelo del curso (gpt-5-mini), Lección 6
+langchain-quickjs>=0.3.10           # (no probado en Python 3.14)
+langchain-tavily>=0.2.18
+langchain-text-splitters>=1.1.2
+langchain>=1.0.0
+langchain>=1.3.10
+langchain>=1.3.10                    # init_chat_model (los ejemplos se probaron con 1.4.7)
+langchain>=1.4.7
+langgraph-checkpoint-sqlite>=3.1.2   # memoria en disco (Módulo 2 y ejemplo global)
+langgraph-cli[inmem]>=0.4.0
+langgraph-cli[inmem]>=0.4.40
+langgraph-cli[inmem]>=0.4.9
+langgraph-sdk
+langgraph-sdk>=0.4.10
+langgraph-sdk>=0.4.9
+langgraph>=1.0.0
+langgraph>=1.0.3
+langgraph>=1.0.3                     # los ejemplos se probaron con 1.2.17
+langgraph>=1.2.18
+langsmith
+langsmith>=0.14.12                  # trazas y sandboxes de LangSmith (Módulo 2, opcional)
+langsmith>=0.4.37
+langsmith>=0.8.18
+markdown>=3.11.2
+matplotlib>=3.11.2
+mcp>=1.21.1,<2
+mcp>=1.30.0
+nh3>=0.3.7                          # limpia el HTML generado
+pydantic>=2.0
+pydantic>=2.0.0
+pypdf>=6.13.3
+python-dotenv
+python-dotenv>=1.2.0
+python-dotenv>=1.2.4
+sqlalchemy>=2.0
+tavily-python>=0.5.0
+tavily-python>=0.7.13
+tavily-python>=0.8.5                # búsqueda web (opcional: requiere TAVILY_API_KEY)
+trustcall>=0.0.39                    # (no probado en Python 3.14)
+tzdata; sys_platform == "win32"
+wikipedia>=1.4.0
