@@ -1,0 +1,9 @@
+cd2973955bf828adad977baa1b8087e9929f1929f878877026b73ceeaf5d433b  00-Bienvenida-y-preparacion.md
+acb12552f6e9686dba3c09a66fa3cdf602dbcc6b3e6b9657e5b826fe693dd29c  01-Modulo-1-LangGraph-101.md
+15631a4e62be1c6d944279e4b3620a23a3859593301e4ad0371814ed1fe6d77f  02-Modulo-2-Construyendo-Agentes.md
+3d572c1421dc2751a61ab9291617c4cbda029eec4f7d40a13de2e57759eab045  03-Modulo-3-Evaluacion-de-Agentes.md
+d320aca3c307824953a3acd6b554a59c6b4eac59b44cdf0078c8b8614fe84ca5  04-Modulo-4-Human-in-the-Loop.md
+8f57054fd7d58b1318e37b4ace07dabfdb233a948b9c3dd71c0cd1e5ce2c928b  05-Modulo-5-Memoria.md
+7d79e8cdd021322c27ab8f580902a55aa02063955fdf67086c6027dde614055a  06-Modulo-6-Despliegue.md
+2622ec6ae97608818af70f7bc2988ee31ba610d8ee7a7326476bcb21c3c34ac8  90-Resumen-con-ejemplos.md
+f29dd95eee0005aebb3ce1f0e5c34c427fe1653b3b6768cb11692a0c8371a029  91-Codigo-del-curso.md

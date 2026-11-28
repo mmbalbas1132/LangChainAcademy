@@ -1,0 +1,8 @@
+096fdf668f55e38537292a41de31845dad9757cd1ecabe688810b3a380d2d5ba  00-Bienvenida-y-preparacion.md
+ce0383034360bdb0123b7737cb600e1669ae2f84e45f869e375eb963aa380cfe  02-Modulo-2-Scoping.md
+ab70248b7de89206d311e5f34eeaa5c93a70c4c51d56c0e11778b05aed9a5b8b  03-Modulo-3-Agente-de-Investigacion.md
+744610d6743cb970e532ba85b0609ad4dcd88a70f84f8483d68c61ea7d3deca0  04-Modulo-4-Agente-con-MCP.md
+b5134914ab1c32d2f09f6143b91a8b8daf878fce98d16e1769a245d9bb07cf3d  05-Modulo-5-Supervisor-de-Investigacion.md
+a1d230cf897428849f6fda6cd32316f0c1acc7bf666f9553664d49105cf1cd43  06-Modulo-6-Sistema-Multiagente-Completo.md
+c71e96ed6e7cc90f549ae3780fab66605467622656b73325a75706eeeae8c6d1  90-Resumen-con-ejemplos.md
+764a95771d4d1eee49bf9fe85ef4471b14ccd30efb5c59909bce51945dbfe820  91-Codigo-del-curso.md

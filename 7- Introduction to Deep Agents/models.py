@@ -38,6 +38,6 @@ model = init_chat_model("anthropic:claude-haiku-4-5")
 
 # --- Modelo «fuerte» para pasos que necesitan más razonamiento (Módulos 4 y 5) -
 # El curso lo usa para el editor del boletín y el asistente de ventas.
-strong_model = init_chat_model("anthropic:claude-sonnet-5")
+strong_model = init_chat_model("anthropic:claude-sonnet-5-5")
 # strong_model = init_chat_model("openai:gpt-4.1")
 # strong_model = init_chat_model("deepseek:deepseek-chat", timeout=120, max_retries=2)  # tu configuración

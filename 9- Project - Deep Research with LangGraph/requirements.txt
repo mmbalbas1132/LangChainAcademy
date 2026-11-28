@@ -1,0 +1,43 @@
+# =============================================================================
+# Dependencias para ejecutar TODOS los ejemplos de esta carpeta
+# Versiones mínimas tomadas del pyproject.toml del curso (langchain-ai/deep_research_from_scratch).
+# Los ejemplos se probaron con: langgraph 1.2.18, langchain 1.4.7, langchain-core 1.7.0 y
+# langgraph-cli 0.4.40 (Python 3.13).
+# Python según el curso: >=3.11 y <3.14 (tu entorno compartido usa 3.14: ver la Bienvenida, 4.1)
+#
+#   ..\.venv\Scripts\Activate.ps1   (Windows)   |   source ../.venv/bin/activate  (Linux/macOS)
+#   pip install -r requirements.txt
+# =============================================================================
+
+# --- Núcleo de LangChain / LangGraph -----------------------------------------
+langchain>=1.0.0
+langchain-core>=1.0.0
+langgraph>=1.0.0
+pydantic>=2.0.0
+python-dotenv
+
+# --- Modelos del curso (init_chat_model los carga por su prefijo) ------------
+langchain-openai>=1.0.0        # scoping, resumen, compresión, informe y jueces
+langchain-anthropic>=1.0.0     # supervisor e investigadores (claude-sonnet-4-6)
+
+# --- Búsqueda web (Módulos 3, 5 y 6) -----------------------------------------
+tavily-python>=0.5.0
+
+# --- Módulo 4: cliente MCP (además necesita Node.js con npx) -----------------
+langchain-mcp-adapters>=0.1.11
+
+# --- Evaluaciones con LangSmith (Módulos 2, 3 y 5; opcional) -----------------
+langsmith
+
+# --- Módulo 6: servidor local «langgraph dev» (opcional) ---------------------
+langgraph-cli[inmem]>=0.4.0
+
+# --- Solo si cambias el modelo a DeepSeek (sugerencia, sin probar) -----------
+# langchain-deepseek
+
+# --- Solo si quieres ejecutar los notebooks originales del curso -------------
+# jupyter>=1.0.0
+# ipykernel>=6.20.0
+# rich>=14.0.0
+# langchain_community>=0.4
+# langchain_tavily>=0.2.12

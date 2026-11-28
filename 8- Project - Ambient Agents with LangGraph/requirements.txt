@@ -1,0 +1,42 @@
+# =============================================================================
+# Dependencias para ejecutar TODOS los ejemplos de esta carpeta
+# Versiones mínimas tomadas del pyproject.toml del curso (langchain-ai/agents-from-scratch).
+# Los ejemplos se probaron con: langgraph 1.2.18, langchain 1.4.7, langgraph-sdk 0.4.10 y
+# langgraph-cli 0.4.40 (Python 3.13).
+# Python según el curso: >=3.11 y <3.14 (tu entorno compartido usa 3.14: ver la Bienvenida, 4.1)
+#
+#   python -m venv .venv
+#   .venv\Scripts\activate          (Windows)   |   source .venv/bin/activate  (Linux/macOS)
+#   pip install -r requirements.txt
+# =============================================================================
+
+# --- Núcleo de LangChain / LangGraph -----------------------------------------
+langchain>=1.0.0
+langchain-core>=1.0.0
+langchain-openai>=1.0.0
+langgraph>=1.0.0
+pydantic>=2.0
+python-dotenv
+
+# --- Módulo 6: servidor local (langgraph dev) y cliente de ingesta -----------
+langgraph-cli[inmem]>=0.4.0
+langgraph-sdk
+
+# --- Módulo 3: evaluación con LangSmith (la demo 'langsmith' es opcional) ----
+langsmith>=0.4.37
+
+# --- Solo para usar Gmail y Calendar REALES con el repositorio (no probado) --
+# Los ejemplos de esta carpeta usan un Gmail simulado y NO necesitan estos paquetes.
+# google-api-python-client>=2.128.0
+# google-auth-oauthlib
+# google-auth-httplib2
+
+# --- Solo si quieres ejecutar los notebooks originales del curso -------------
+# jupyter>=1.0.0
+# pandas
+# matplotlib
+# pytest
+# pytest-xdist
+# rich
+# html2text
+# pyppeteer

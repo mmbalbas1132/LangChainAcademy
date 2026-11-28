@@ -1,0 +1,44 @@
+# =============================================================================
+# Dependencias para ejecutar TODOS los ejemplos de esta carpeta
+# Versiones mínimas: el curso fija deepagents 0.7.0 y managed-deepagents 0.8.3; para
+# el resto son las versiones con las que se probaron los ejemplos (Python 3.13).
+# Python según el curso: 3.11 o superior (los ejemplos se probaron con 3.13)
+#
+#   python -m venv .venv            (en WSL: un entorno de LINUX, no el .venv de Windows)
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+# =============================================================================
+
+# --- Núcleo: Deep Agents, LangChain y LangGraph -------------------------------
+deepagents>=0.7.0                   # probado con 0.7.32 (el curso fija la 0.7.0)
+langchain>=1.4.7
+langgraph>=1.2.18
+langchain-anthropic>=1.7.6          # modelo por defecto del curso (Anthropic)
+
+# --- Módulos 1 y 5: MCP --------------------------------------------------------
+langchain-mcp-adapters>=0.3.2
+mcp>=1.30.0
+
+# --- Módulos 2, 4 y 5: intérprete «eval» (en beta) ------------------------------
+langchain-quickjs>=0.3.10           # (no probado en Python 3.14)
+
+# --- Módulo 5: servidor local y cliente ----------------------------------------
+langgraph-sdk>=0.4.10
+langgraph-cli[inmem]>=0.4.40
+
+# --- Módulos 4 y 5: boletín y gráficos -----------------------------------------
+tavily-python>=0.8.5                # búsqueda web (opcional: requiere TAVILY_API_KEY)
+matplotlib>=3.11.2
+markdown>=3.11.2
+nh3>=0.3.7                          # limpia el HTML generado
+
+# --- Utilidades y trazas ---------------------------------------------------------
+python-dotenv>=1.2.4
+langsmith>=0.14.12                  # trazas y sandboxes de LangSmith (Módulo 2, opcional)
+
+# --- Módulo 6 (opcional): Managed Deep Agents, en beta ----------------------------
+# managed-deepagents==0.8.3         # instala el comando «mda»
+
+# --- Otros proveedores de modelo (opcional; ver models.py) -------------------------
+# langchain-deepseek                # tu configuración con DeepSeek
+# langchain-ollama                  # modelos locales con Ollama
