@@ -4,3 +4,7 @@ __pycache__/
 # Configuracion local de IDEs
 */.idea/
 .idea/claudeCodeTabState.xml
+# Documentos internos de trabajo (no publicar)
+ORDEN-Y-RESUMEN-DE-CURSOS.md
+PROGRESO-ESTANDARIZACION.md
+PROMPT-Estandarizar-Curso.md
