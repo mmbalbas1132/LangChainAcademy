@@ -26,11 +26,15 @@ Uso
     python 01-Modulo-1-Ejemplo-Final.py                 # demos de texto + imagen de img/ si existe
     python 01-Modulo-1-Ejemplo-Final.py otra_foto.jpg   # usa tu propia imagen en la demo multimodal
 """
-
+# Convierte datos binarios a texto en Base64 para enviarlos al modelo (Lección 4). En Python 3.9+ es parte de la stdlib.
 import base64
+# Acceso al interprete, rutas de archivos y directorios, impresión bonita y tipado.
 import sys
+# Permite construir rutas de archivos y directorios de forma portable (Windows, Linux, MacOS).
 from pathlib import Path
+# Pretty Print: imprime estructuras de datos complejas de forma legible.
 from pprint import pprint
+# Tipado de datos: Any, Dict, List, Optional.
 from typing import Any, Dict, List, Optional
 
 from dotenv import load_dotenv
@@ -48,6 +52,7 @@ load_dotenv()
 
 # En Windows la consola puede no admitir los emojis o símbolos que a veces
 # devuelve el modelo: forzamos UTF-8 (y sustituimos lo imposible) para no fallar.
+# En Lynux no es necesario, pero no hace daño. En MacOS la consola ya es UTF-8.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
