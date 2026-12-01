@@ -1,256 +1,148 @@
-# 🎓 Quickstart - LangChain Essentials (Python) · Bienvenida y preparación
+# Bienvenida y preparación · Introduction to LangGraph (Python)
 
-> Curso: **Quickstart - LangChain Essentials - Python** (LangChain Academy, LangChain v1). Un único módulo con **9 laboratorios (L1–L9)** sobre una base de datos de ejemplo: agente SQL, mensajes, *streaming*, herramientas, MCP, memoria, salida estructurada, *prompt* dinámico y *human-in-the-loop*.
-> Esta carpeta es tu **material de estudio y consulta en español de España**: una guía práctica del módulo y un ejemplo final ejecutable (que, al ser un solo módulo, hace también de «ejemplo global»).
-> Fuentes: páginas «Getting Set Up», «Local Models» y «Forum & Slack» del curso, repositorio público `langchain-ai/lca-langchainV1-essentials` (README, `pyproject.toml`, `example.env`, `sql_db.py`, `studio/`) y transcripciones oficiales de los vídeos. El vídeo «Getting Started» **no tiene transcripción**: míralo en la plataforma.
+> **Fuentes:** página del curso (https://academy.langchain.com/courses/take/intro-to-langgraph), texto "Getting Set Up", vídeo guía de preparación (transcripción traducida) y repositorio `langchain-ai/langchain-academy`.
+> **Nota de fidelidad:** el vídeo "Course Overview" (3 min) y los vídeos de introducción de cada módulo no tienen transcripción en el archivo oficial.
 
-**Leyenda:** 🎓 concepto · 💻 código · ⚠️ trampa · 📌 resumen · 📁 carpeta/archivo
+## Estructura del curso
 
----
+| Módulo | Tema |
+|---|---|
+| 0 | Bienvenida |
+| 1 | Introducción |
+| 2 | Estado y memoria |
+| 3 | UX y Human-in-the-Loop |
+| 4 | Construyendo tu asistente |
+| 5 | Memoria a largo plazo |
+| 6 | Despliegue |
 
-## 1. Mapa de la carpeta
+## Preparación (texto oficial "Getting Set Up")
 
-```
-2- Quickstart - LangChain Essentials - Python/
-│
-├── 00-Bienvenida-y-preparacion.md      ← estás aquí (índice + puesta en marcha)
-├── requirements.txt                    ← dependencias (pip install -r requirements.txt)
-├── .env.example                        ← plantilla de claves (referencia; tu .env real está en la raíz)
-├── verificar_entorno.py                ← comprueba Python, paquetes, claves y recursos
-├── sql_db.py                           ← módulo auxiliar OFICIAL del curso (SQLDatabase mínima)
-│
-├── 01-Modulo-1-LangChain-Essentials/
-│   ├── 01-Modulo-1-LangChain-Essentials-ESTUDIO.md   ← guía práctica de L1–L9
-│   └── 01-Modulo-1-Ejemplo-Final.py                  ← ejemplo propio: analista SQL de Chinook
-│                                                       (hace también de ejemplo global: N = 1)
-│
-├── resources/   ← Chinook.db (copia de la del curso 1)
-│
-└── _archivo/    ← material conservado, fuera del camino
-    ├── transcripciones-originales/   ← el documento original del módulo, con las transcripciones completas
-    ├── redundantes/                  ← resumen (90), código recopilado (91) y la bienvenida anterior
-    └── hashes-originales-SHA256.txt  ← huellas de los originales, para comprobar que están intactos
+- Python >3.11 y <3.14 (3.11, 3.12 o 3.13).
+- Clonar el repo e instalar:
+
+```bash
+git clone https://github.com/langchain-ai/langchain-academy.git
+cd langchain-academy
+python3 -m venv lc-academy-env
+source lc-academy-env/bin/activate
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-📌 **Regla de oro:** las rutas de `resources/` y de `sql_db.py` cuelgan de la **carpeta raíz del curso**. El ejemplo final las calcula desde su propia ubicación, así que puedes lanzarlo **desde cualquier carpeta**. Los fragmentos sueltos de la guía (`sqlite:///resources/Chinook.db`, `from sql_db import SQLDatabase`) asumen que ejecutas desde la raíz.
+- Variables de entorno: `LANGSMITH_API_KEY`, `LANGSMITH_TRACING_V2=true`, `LANGSMITH_PROJECT="langchain-academy"` (endpoint EU: `https://eu.api.smith.langchain.com`), `OPENAI_API_KEY` (sin capa gratuita; se pueden usar otros modelos) y `TAVILY_API_KEY` (módulo 4).
+- Studio: `langgraph dev` dentro de `module-x/studio`; UI en `https://smith.langchain.com/studio/?baseUrl=http://127.0.0.1:2024`, API en http://127.0.0.1:2024 (docs en `/docs`).
+- `.env` por carpeta `studio`:
 
----
+```bash
+for i in {1..5}; do
+  cp module-$i/studio/.env.example module-$i/studio/.env
+  echo "OPENAI_API_KEY=\"$OPENAI_API_KEY\"" > module-$i/studio/.env
+done
+echo "TAVILY_API_KEY=\"$TAVILY_API_KEY\"" >> module-4/studio/.env
+```
 
-## 2. Cómo estudiar (orden recomendado)
+- La comunidad de Slack no es soporte oficial; clientes: support@langchain.dev.
 
-| Paso | Qué hacer | Archivo |
-|---|---|---|
-| 1 | Prepara el entorno (sección 4) | este documento |
-| 2 | Ve los vídeos «Getting Started» e «Introducción» en la plataforma | plataforma |
-| 3 | Estudia las lecciones: teoría → código → lectura del resultado → tabla de conceptos | `01-Modulo-1-LangChain-Essentials-ESTUDIO.md` |
-| 4 | Ejecuta y modifica el ejemplo final (demo a demo) | `01-Modulo-1-Ejemplo-Final.py` |
-| Consulta | Dudas puntuales mientras programas | chuleta, tabla de trampas y checklist al final de la guía |
-| Fuente | Texto íntegro de las transcripciones | `_archivo/transcripciones-originales/` |
+## Notebook del módulo 0
 
-### Mapa del curso
+```python
+%%capture --no-stderr
+%pip install --quiet -U langchain_openai langchain_core langchain_community langchain-tavily
+```
 
-| Lección | Notebook | Tema | Idea central |
-|---|---|---|---|
-| L1 | `L1_fast_agent.ipynb` | Fast Agent | `create_agent` + herramienta SQL + Studio |
-| L2 | `L2_messages.ipynb` | Modelos y mensajes | Sistema / Humano / IA / Herramienta |
-| L3 | `L3_streaming.ipynb` | Streaming | `values`, `messages`, `custom` |
-| L4 | `L4_tools.ipynb` | Herramientas | La descripción decide si se usa |
-| L5 | `L5_tools_with_mcp.ipynb` | Herramientas con MCP | Servidor MCP de hora; `ainvoke` |
-| L6 | `L6_memory.ipynb` | Memoria | `InMemorySaver` + `thread_id` |
-| L7 | `L7_structuredOutput.ipynb` | Salida estructurada | `response_format` |
-| L8 | `L8_dynamic.ipynb` | Prompt dinámico | `@dynamic_prompt` |
-| L9 | `L9_HITL.ipynb` | Human-in-the-loop | `HumanInTheLoopMiddleware` |
+```python
+import os, getpass
 
-Las lecciones 2–7 son los bloques básicos; la 8 y la 9 son la **personalización con middleware**.
+def _set_env(var: str):
+    if not os.environ.get(var):
+        os.environ[var] = getpass.getpass(f"{var}: ")
+
+_set_env("OPENAI_API_KEY")
+```
+
+```python
+from langchain_openai import ChatOpenAI
+gpt4o_chat = ChatOpenAI(model="gpt-4o", temperature=0)
+gpt35_chat = ChatOpenAI(model="gpt-3.5-turbo-0125", temperature=0)
+```
+
+```python
+from langchain_core.messages import HumanMessage
+
+# Create a message
+msg = HumanMessage(content="Hello world", name="Lance")
+
+# Message list
+messages = [msg]
+
+# Invoke the model with a list of messages 
+gpt4o_chat.invoke(messages)
+```
+
+```python
+gpt4o_chat.invoke("hello world")
+```
+
+```python
+gpt35_chat.invoke("hello world")
+```
+
+```python
+_set_env("TAVILY_API_KEY")
+```
+
+```python
+from langchain_tavily import TavilySearch  # updated at 1.0
+
+tavily_search = TavilySearch(max_results=3)
+
+data = tavily_search.invoke({"query": "What is LangGraph?"})
+search_docs = data.get("results", data)
+```
+
+```python
+search_docs
+```
+
+## Vídeo guía de preparación
 
 <details>
-<summary>Orden real de lecciones en la plataforma</summary>
+<summary>📝 Transcripción del vídeo (traducida al español) — pulsa para desplegar</summary>
 
-- Páginas de preparación: Getting Set Up · Local Models · Forum & Slack · vídeo Getting Started
-- Introducción del curso (vídeo)
-- L1 Fast Agent · L2 Modelos y mensajes · L3 Streaming · L4 Herramientas · L5 Herramientas con MCP · L6 Memoria · L7 Salida estructurada · L8 Prompt dinámico · L9 Human-in-the-loop
-- Conclusión (vídeo)
+> Traducción de la transcripción oficial del curso (`Course-Transcripts.txt`). Se han quitado las marcas de tiempo y corregido errores evidentes de reconocimiento automático. Las referencias a "LangGraph Platform/Cloud" y a versiones antiguas del software son del vídeo original (la plataforma hoy se llama LangSmith Deployment).
+
+**Lance:** Te damos la bienvenida a LangChain Academy. Estamos muy contentos de que estés aquí y hayas decidido hacer el curso, y nos hace mucha ilusión ofrecer este como nuestro primer curso de LangChain Academy centrado en LangGraph. Soy Lance y seré el instructor. Quiero dar primero algo de contexto sobre el curso, que quizá ya hayas oído en la introducción conmigo y con Harrison, pero quiero reiterarlo aquí. Hablaré de la estructura del curso y luego entraremos en la mecánica de cómo prepararlo todo.
+
+El contexto general es que LangChain busca facilitar la construcción de aplicaciones con LLM. Los agentes son una de las aplicaciones de LLM más populares y hay mucho interés en lo que se puede hacer con ellos para automatizar distintos tipos de tareas, pero son difíciles de construir y desplegar de forma fiable. Esa fue una gran motivación para construir LangGraph, un framework para construir agentes y aplicaciones multiagente. Es independiente del paquete LangChain y su filosofía central es ayudar a los desarrolladores a añadir más precisión y control a los flujos de trabajo de agentes.
+
+Hablemos de la estructura. Está organizado en una serie de módulos. Los ampliaremos con el tiempo, así que aquí no detallo todos los módulos para que esto no se quede obsoleto. La idea principal es que son módulos; empezamos con cuatro y cada módulo se centra en un tema concreto relacionado con LangGraph. En el repositorio verás una carpeta por módulo, con una serie de *notebooks* que contienen código y acompañan a los vídeos, accesibles desde la web del curso. Los notebooks son autónomos: se pueden ejecutar sin ver el vídeo y tienen sentido porque incluyen explicaciones, aunque lo mejor es hacerlos con los vídeos. Cada módulo también contiene una carpeta `studio` con un conjunto de grafos para ejecutar con LangGraph Studio. Lo veremos en detalle más adelante, no te preocupes ahora.
+
+Ahora te guío por la instalación desde cero. Estoy en el GitHub de LangChain Academy. Primero copio la URL del repositorio, voy al terminal, lo clono y creo en el escritorio una carpeta nueva llamada LangChain Academy. Lo abro en un IDE (yo uso Cursor) y miro el README. Normalmente creo un entorno e instalo las dependencias necesarias; ya estoy en mi nuevo entorno e instalo las dependencias del curso, que están muy bien detalladas. Tardará un poco. El curso está estructurado en módulos; al abrir cada carpeta verás varios notebooks, y cada notebook acompaña a un vídeo. Para ejecutar los notebooks lanzamos Jupyter Notebook, que se abre en el navegador. Voy al módulo uno y abro el primer notebook; así es como interactuamos con ellos.
+
+Hablemos ahora de las APIs externas. Usaremos OpenAI: asegúrate de tener una clave de OpenAI (puedes registrarte aquí si no la tienes) y de definirla en tu entorno. También usaremos LangSmith, la plataforma de LangChain para trazabilidad, observabilidad y evaluación. Es muy útil para muchas cosas y la usamos de vez en cuando en el curso; es gratuita. Crea una clave de API y defínela en tu entorno junto con `LANGCHAIN_TRACING_V2`, como se muestra. La tercera es una API de búsqueda para LLM y RAG que me ha parecido muy buena (Tavily): es gratuita, fácil de registrar y la usamos en algunas lecciones del módulo cuatro, así que no la necesitamos todavía. Hay otras herramientas de búsqueda y puedes usarlas modificando el código, pero Tavily es fácil. Define tu clave `TAVILY_API_KEY`; es todo lo que necesitas.
+
+Quiero presentar brevemente LangGraph Studio. Desde la grabación original de estos vídeos hemos mejorado Studio y lo hemos hecho ejecutable en Mac, Windows o Linux; antes solo estaba disponible en Mac y requería Docker. Hemos eliminado esas dependencias, así que ahora es mucho más fácil. Studio es un IDE a medida para ver y probar agentes de LangGraph. Funciona levantando un servidor de desarrollo local, que se puede lanzar en la carpeta `studio` de cualquier módulo; esa carpeta contiene los grafos que se cargan en Studio y solo hay que ejecutar `langgraph dev`. Verás una salida en el terminal y navegas a la interfaz de Studio en el navegador. Estoy en la carpeta studio del módulo uno, con el entorno activo (donde simplemente he hecho `pip install` de los requisitos), ejecuto `langgraph dev`, veo que arranca correctamente y en el navegador aparece el panel de Studio, fácil de usar: se pueden explorar los distintos grafos de ese directorio. Más adelante lo veremos trabajando; esto solo muestra cómo levantarlo en Mac, Windows o Linux, en la carpeta `studio` de cualquier módulo.
+
+Esto es el paso final del README. Ahora hablemos de lo básico. He añadido la carpeta del módulo cero, con un único notebook, `basics`: ejecutas Jupyter Notebook, abres módulo cero y `basics`. Ya hemos hablado de algunos fundamentos y has hecho la configuración básica; ahora repaso los componentes fundamentales del curso.
+
+Usaremos mucho los modelos de chat (*chat models*): reciben una secuencia de mensajes como entrada y devuelven mensajes de chat como salida. LangChain no aloja modelos propios, se apoya en integraciones de terceros, y hay una buena lista disponible. Por defecto usaremos `ChatOpenAI` porque es popular y de buen rendimiento, aunque se pueden usar otros modelos. En la introducción hablamos de configurar la clave de OpenAI; hay una pequeña celda de código, que verás en algunos notebooks, que comprueba que existe y, si no, te la pide.
+
+Algunos parámetros estándar de los modelos de chat: `model` es el nombre del modelo; `temperature` es la temperatura de muestreo: cuanto más baja, más determinista (mejor para hechos o salidas focalizadas); cuanto más alta, cerca de 1, mejor para tareas creativas o respuestas variadas. Depende de ti; yo suelo usar 0 porque en muchas de mis aplicaciones me interesan respuestas factuales. Ya instalaste `langchain-openai` con el `pip install` inicial; ejecutamos esto y tenemos acceso a varios modelos. Instanciamos un GPT-4o y un GPT-3.5 Turbo.
+
+Todos los modelos de chat de LangChain tienen una interfaz común con algunos métodos por defecto (hay un enlace para explorarlos). Trabajaremos sobre todo con `stream` e `invoke`, dos formas de pasar entradas al modelo y obtener salida: `stream` devuelve tokens o fragmentos, e `invoke` llama al modelo y devuelve la respuesta completa.
+
+Los modelos de chat reciben mensajes. Los mensajes tienen un rol (quién dice el mensaje) y una propiedad `content` con el contenido. Hablaremos mucho más de esto luego. Como ejemplo sencillo, importo `HumanMessage` de LangChain core y creo un mensaje «Hello world» de nombre Lance. Creo una lista de mensajes e invoco el modelo de chat directamente con ella y obtengo un `AIMessage` («Hola, ¿en qué puedo ayudarte hoy?»), con metadatos como el uso de tokens. Es una forma muy básica de instanciar un modelo de chat y ejecutarlo sobre un conjunto de mensajes. También puedes pasar una cadena directamente al modelo y, por debajo, LangChain creará un mensaje humano; es un atajo cómodo. Por lo general en el curso crearé mensajes completos y usaremos listas de mensajes, pero recuerda que se puede ejecutar solo con una cadena. También podemos ejecutar 3.5 para mostrarlo. Son dos LLM buenos: con 20 $ al mes tienes acceso a la serie 4; el 3.5 está en el nivel gratuito. Ambos son buenos modelos.
+
+Una nota menor: la interfaz (por ejemplo `stream` e `invoke`) es consistente para todos los modelos de chat. Si ejecutáramos, por ejemplo, `from langchain_anthropic import ChatAnthropic` e instanciáramos un modelo de Anthropic, los métodos serían los mismos, así que en su mayor parte puedes ejecutar el código de los notebooks con otros modelos de chat. Digo «en su mayor parte» porque, según el modelo, puede haber diferencias en el uso de herramientas, las salidas estructuradas, o requisitos extraños sobre el orden de los mensajes. Si quieres que todo funcione sin más, usa OpenAI. Si quieres probar otros modelos, adelante: puede haber pequeños errores por idiosincrasias en la llamada a herramientas, salidas estructuradas u orden de mensajes. Entiendo que puedas tener una fuerte preferencia por otros modelos.
+
+Por último, algo del README inicial: usamos búsqueda en el módulo cuatro para nuestro asistente final y en una lección sobre paralelización; usamos Tavily por defecto. Tavily es un motor de búsqueda optimizado para LLM y RAG, eficiente, rápido, con resultados buenos y persistentes, fácil de registrar y con un nivel gratuito generoso. Si prefieres no usarlo, puedes cambiar esa herramienta de búsqueda: solo aparece en dos lecciones del módulo cuatro. Si te parece bien, define la clave de API; el ejemplo de uso es importar Tavily search results de LangChain community, instanciarlo e invocarlo con una pregunta. Lo ejecuto y obtengo documentos con contenido, una respuesta en lenguaje natural y el enlace del que procede. Tavily es una herramienta de búsqueda que siempre me ha gustado, con un buen nivel gratuito. También usamos Wikipedia, que es gratuita; si quieres usar exclusivamente Wikipedia, perfecto, u otras herramientas de búsqueda.
+
+Esto cubre el uso básico de modelos de chat, mensajes y herramientas de búsqueda. Ahora nos sumergimos en los módulos, que profundizarán en todas estas ideas.
+
 </details>
 
----
+> Notas: la transcripción menciona al principio "cuatro módulos" (el curso actual tiene seis) y el uso de `LangGraph Platform/Cloud` (hoy LangSmith Deployment); dice además que Studio se ejecuta en Mac/Windows/Linux sin Docker.
 
-## 3. Qué necesitas
+## Siguiente
 
-| Requisito | Detalle |
-|---|---|
-| **Python** | `>=3.11, <3.14` (`pyproject.toml` del curso). ⚠️ Tu entorno compartido usa **3.14**: ver 4.1 |
-| **Cuenta de OpenAI** | Obligatoria: todos los laboratorios usan modelos de OpenAI (`gpt-5-nano`, `gpt-5-mini`, `gpt-5`). El curso avisa: con otro modelo puedes obtener resultados inesperados |
-| **`uv`** (incluye `uvx`) | Solo la Lección 5: lanza el servidor MCP de hora con `uvx mcp-server-time`. Si no lo tienes, el ejemplo final usa un servidor MCP propio |
-| Opcional · LangSmith | Trazas y Studio (L1 y L4). Nivel gratuito suficiente |
-| Opcional · Anthropic | El curso cita `ANTHROPIC_API_KEY` como alternativa a OpenAI |
-| Opcional · DeepSeek | Tu configuración preferida: ver sección 5 |
-| Navegador y `git` | Chrome recomendado; `git` solo si quieres clonar el repositorio del curso |
-
-⚠️ **No hace falta Node.js.** La guía de preparación anterior decía «Node.js + `npx`» para la Lección 5, pero el notebook actual lanza el servidor de hora con `uvx` (el README del repositorio lo confirma: «uv (incluye `uvx`, requerido por el notebook 5)»).
-
----
-
-## 4. Puesta en marcha
-
-### 4.1 Entorno virtual (compartido en la raíz de `LangChainAcademy`)
-
-📁 Esta carpeta cuelga de `LangChainAcademy/`, que ya tiene un **entorno virtual compartido** (`LangChainAcademy/.venv`, Python 3.14 en Windows) y un **`.env` compartido** para todos los cursos. **No hace falta crear otros**: actívalo y completa lo que falte.
-
-```powershell
-# Desde la carpeta de este curso, en PowerShell (Windows)
-..\.venv\Scripts\Activate.ps1          # en CMD: ..\.venv\Scripts\activate.bat
-
-# Instala/actualiza lo que necesita este curso
-pip install -r requirements.txt
-```
-```bash
-# Linux / macOS / WSL
-source ../.venv/bin/activate
-pip install -r requirements.txt
-```
-
-⚠️ **Versión de Python.** El curso declara `>=3.11, <3.14`; tu entorno usa **3.14**. Los paquetes principales instalan en 3.14 (en tu `.venv` están `langchain 1.4.7`, `langgraph 1.2.16`, `langchain-mcp-adapters 0.3.2` y `mcp 1.30.0`), pero **este curso no lo he probado en 3.14**: mis pruebas se hicieron con Python 3.13 (`langchain 1.4.7`, `langchain-core 1.7.0`, `langgraph 1.2.17`, `mcp 1.30.0`). Si algún paquete diera problemas de compatibilidad, crea un entorno aparte con Python 3.13 (`py -3.13 -m venv .venv313`), sin tocar el compartido.
-
-💻 Si quisieras un entorno **solo para este curso**: `python -m venv .venv` dentro de esta carpeta y el mismo `pip install -r requirements.txt`.
-
-💻 **Flujo original del curso (solo referencia)**: el repositorio oficial se usa con `uv`, que además instala la versión de Python correcta. Tú no lo necesitas si trabajas con esta carpeta y el entorno compartido, pero es lo que explica la página «Getting Set Up»:
-
-```bash
-# Descargar el repositorio del curso y entrar en su carpeta python/
-git clone https://github.com/langchain-ai/lca-langchainV1-essentials.git
-cd ./lca-langchainV1-essentials/python
-
-cp example.env .env      # crea el .env y edítalo con tus claves
-uv sync                  # crea el entorno virtual e instala las dependencias
-uv run jupyter lab       # o activa el entorno: source .venv/bin/activate (Windows: .venv\Scripts\activate)
-```
-
-### 4.2 Claves (`.env`)
-
-Las claves viven en **un único `.env`** en la raíz de `LangChainAcademy/` (ya lo tienes; está ignorado por git). El ejemplo final llama a `load_dotenv()`, que busca el `.env` **hacia arriba** desde la ubicación del propio script, así que lo encuentra desde cualquier subcarpeta.
-
-Para este curso necesitas, como mínimo:
-
-```dotenv
-OPENAI_API_KEY=...        # obligatoria
-
-# Opcionales
-LANGSMITH_API_KEY=...     # trazas y Studio
-LANGSMITH_TRACING=true    # actívalo solo si hay clave válida
-LANGSMITH_PROJECT=lc-essentials
-```
-
-📁 `.env.example` (en esta carpeta) es solo una **plantilla de referencia** con las variables del curso; úsala únicamente si montas el entorno desde cero. La configuración general de todos los cursos (claves, regiones de LangSmith, DeepSeek…) está en [`../Configuracion-inicial-de-entornos.md`](../Configuracion-inicial-de-entornos.md).
-
-### 4.3 Comprobar los recursos
-
-Deben existir (el verificador lo comprueba):
-
-| Archivo | Lo usan |
-|---|---|
-| `sql_db.py` | Todas las demos de SQL (L1, L6, L8, L9) |
-| `resources/Chinook.db` | La base de datos de esas mismas demos. Es una copia de la del curso 1, **idéntica byte a byte** (mismo SHA-256) a la del repositorio (`python/Chinook.db`) y a la de la URL oficial |
-
-Si falta `Chinook.db`, las demos que la necesitan **se omiten solas** (no fallan). Si necesitas descargarla de nuevo, el propio código del curso la enlaza: <https://storage.googleapis.com/benchmarks-artifacts/chinook/Chinook.db>.
-
-### 4.4 Verificar el entorno
-
-```bash
-python verificar_entorno.py
-```
-
-El script (sin gastar tokens) comprueba:
-
-- ✅ Versión de Python (`>=3.11, <3.14`) y entorno virtual activo
-- ✅ Paquetes obligatorios instalados (y avisa de los opcionales que falten)
-- ✅ `.env` encontrado y clave obligatoria rellena (nunca imprime su valor)
-- ✅ Conflictos entre variables del sistema y las del `.env`
-- ✅ `sql_db.py`, `Chinook.db` y, para la Lección 5, `uvx`
-
-Termina con código 0 si no hay errores. Los ⚠️ son avisos y no impiden trabajar.
-
-### 4.5 Ejecutar el ejemplo final
-
-```bash
-python 01-Modulo-1-LangChain-Essentials/01-Modulo-1-Ejemplo-Final.py lista          # muestra las demos
-python 01-Modulo-1-LangChain-Essentials/01-Modulo-1-Ejemplo-Final.py sql            # Lección 1
-python 01-Modulo-1-LangChain-Essentials/01-Modulo-1-Ejemplo-Final.py mcp-local      # Lección 5 sin uvx
-python 01-Modulo-1-LangChain-Essentials/01-Modulo-1-Ejemplo-Final.py                # todas las demos
-```
-
-| Demo | Lección | Coste / tiempo (estimación cualitativa, no medida) | Notas |
-|---|---|---|---|
-| `sql` | 1 | Bajo | 2 preguntas, o la tuya con `--pregunta` |
-| `mensajes` | 2 | Bajo | 4 invocaciones |
-| `streaming` | 3 | Bajo | `values`, `messages` y `custom` |
-| `herramientas` | 4 | Bajo | 3 preguntas a la calculadora |
-| `mcp` / `mcp-local` | 5 | Bajo | `mcp` usa `uvx` (descarga el servidor la primera vez); `mcp-local` usa el servidor propio |
-| `memoria` | 6 | Medio | 4 preguntas con consultas SQL |
-| `estructurada` | 7 | Bajo | `TypedDict` y Pydantic |
-| `dinamico` | 8 | Bajo-medio | `is_employee` falso y verdadero |
-| `hitl` | 9 | Bajo-medio | Rechazo y aprobación automáticos |
-
----
-
-## 5. Notas que conviene recordar
-
-- **Idioma:** *prompts*, descripciones de *tools*, preguntas y salidas de los ejemplos están en **español de España**. Los *nombres* de funciones, tools y campos se mantienen en inglés (son identificadores técnicos). Los datos de `Chinook.db` (géneros, artistas, canciones) están en inglés; el agente los traduce al responder.
-- **`sql_db.py`, no `langchain-community`:** los vídeos hablan de la «abstracción de base de datos SQL de LangChain Community», pero `langchain-community` está en retirada (importarlo ya da un `DeprecationWarning`). Los notebooks actuales usan `sql_db.py`, un módulo auxiliar del repositorio que depende solo de SQLAlchemy. Aquí tienes ese mismo módulo (licencia MIT), con la misma lógica y comentarios en español.
-- **Claves del sistema vs. `.env`:** `load_dotenv()` **no sobrescribe** variables que ya existan en el sistema. Si una clave del sistema es distinta, gana la del sistema (el verificador te avisa).
-- **LangSmith:** si activas `LANGSMITH_TRACING=true`, necesitas un `LANGSMITH_API_KEY` válido. Si tu cuenta está en la instancia europea, añade `LANGSMITH_ENDPOINT=https://eu.api.smith.langchain.com`. No es obligatorio para el curso.
-- **Otros proveedores / DeepSeek:** el curso está escrito con OpenAI, pero puedes cambiar de modelo (README: «asegúrate de añadir la clave y modificar el código»). Para tu configuración habitual, en la constante `MODELO` del ejemplo final: `init_chat_model("deepseek:deepseek-chat", timeout=60, max_retries=2)` (requiere `pip install langchain-deepseek` y `DEEPSEEK_API_KEY`). Sugerencia **(no del curso, sin probar con claves reales)**: la salida estructurada (L7) y las llamadas a herramientas forzadas pueden comportarse distinto con DeepSeek, y los evaluadores de LangSmith no cambian con tu `.env`.
-- **Variante con modelos locales (Ollama):** el repositorio incluye también una carpeta `python_local` cuyos notebooks usan el modelo `gpt-oss` con Ollama (requiere GPU Nvidia/AMD o Apple silicon). Si solo usas Ollama, `OPENAI_API_KEY` no es necesaria. **No está adaptada en esta carpeta.**
-
-  ```bash
-  ollama pull gpt-oss        # descarga el modelo
-  ollama run gpt-oss         # lo prueba en la terminal
-  ollama ps                  # comprueba que está cargado
-  cd ./lca-langchainV1-essentials/python_local
-  ```
-- **Studio (opcional):** en el repositorio, `studio/` contiene `langgraph.json` y `sql_agent2.py`; se lanza así:
-
-  ```bash
-  cp .env ./studio/.         # copia el .env a la carpeta studio
-  cd studio
-  uv run langgraph dev       # o, con el entorno activado: langgraph dev
-  ```
-
-  Requiere `langgraph-cli[inmem]` (ya en `requirements.txt`) y una clave de LangSmith. En esta carpeta no se ha creado `studio/`: ver la Lección 1.7 de la guía.
-- **Foro y soporte:** la comunidad de Slack no es soporte oficial; los clientes pueden escribir a `support@langchain.dev`.
-- **Windows y MCP por stdio:** el ejemplo final ya fija el `ProactorEventLoop` de asyncio. En Jupyter, además, los notebooks redirigen `sys.stderr`; en un script no hace falta.
-
-### Dependencias principales (versiones mínimas del `pyproject.toml` del curso)
-
-`langgraph>=1.0.0`, `langchain>=1.3.10`, `langchain-core>=1.4.0`, `langchain-openai>=1.1.14`, `langchain-anthropic>=1.4.6` (opcional), `sqlalchemy>=2.0`, `langgraph-cli[inmem]>=0.4.0` y `langchain-mcp-adapters`. Solo para los notebooks originales: `jupyter`. El ejemplo final añade `python-dotenv` y `mcp<2` (el curso fija `mcp<2` para `mcp-server-time`).
-
----
-
-## 6. Problemas frecuentes
-
-| Síntoma | Causa probable | Solución |
-|---|---|---|
-| `ModuleNotFoundError` | Entorno no activado o dependencias sin instalar | Activa `.venv` y `pip install -r requirements.txt` |
-| `ModuleNotFoundError: sql_db` | Ejecutas un fragmento desde otra carpeta | Hazlo desde la raíz del curso, donde está `sql_db.py` |
-| `AuthenticationError` / 401 | Clave vacía, con el texto de la plantilla o conflicto con una variable del sistema | `python verificar_entorno.py` |
-| Una demo «se omite» | Falta `resources/Chinook.db` | Cópiala a `resources/` (ver 4.3) |
-| `uvx` no encontrado (L5) | `uv` no instalado | Instala `uv` (<https://docs.astral.sh/uv/>) o usa `mcp-local` |
-| Solo 2 herramientas MCP (el vídeo dice 5) | El notebook actual usa el servidor de Python, el vídeo el de npm | Es normal: ver Lección 5 de la guía |
-| `NotImplementedError` con una tool MCP | Usaste `invoke` en vez de `ainvoke` | Las tools MCP son asíncronas |
-| El seguimiento no se entiende (L6) | Falta `checkpointer` o cambió el `thread_id` | Mismo `thread_id` en todas las llamadas |
-| Falla al reanudar una aprobación humana (L9) | Falta `context=` (o `thread_id`) en `Command(resume=…)` | Pásalos en cada invocación |
-| `DeprecationWarning` de `langchain_community` | Importas `SQLDatabase` de `langchain_community` | Usa `from sql_db import SQLDatabase` |
-
----
-
-## 7. Lista de comprobación
-
-- [ ] Entorno virtual compartido activado (`..\.venv`)
-- [ ] `pip install -r requirements.txt` sin errores
-- [ ] `.env` de la raíz con `OPENAI_API_KEY`
-- [ ] `python verificar_entorno.py` sin errores (❌)
-- [ ] `sql_db.py` y `resources/Chinook.db` presentes
-- [ ] Vídeos de bienvenida vistos en la plataforma
-- [ ] (Opcional) `uv`/`uvx` instalado para la Lección 5
-- [ ] (Opcional) LangSmith configurado
-
-**Siguiente:** [Módulo 1 · LangChain Essentials](01-Modulo-1-LangChain-Essentials/01-Modulo-1-LangChain-Essentials-ESTUDIO.md).
+Módulo 1 · Introducción.
