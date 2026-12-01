@@ -31,6 +31,7 @@ from langchain_mcp_adapters.client import MultiServerMCPClient
 
 load_dotenv()
 
+# En Windows la consola puede no ser UTF-8; así los acentos/emojis de la respuesta no dan error al imprimir.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 

@@ -25,6 +25,7 @@ from langchain.tools import tool
 
 load_dotenv()
 
+# En Windows, la consola de Python no soporta UTF-8 por defecto. Esto evita errores
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
