@@ -23,10 +23,11 @@ from langchain.tools import tool
 
 load_dotenv()
 
+# En Windows, la consola no soporta UTF-8 por defecto. Esto evita errores de codificación.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-
+# Definimos una herramienta que comprueba si un haiku tiene exactamente 3 líneas.
 @tool
 def check_haiku_lines(text: str) -> str:
     """Comprueba si el texto del haiku tiene exactamente 3 líneas.
@@ -67,6 +68,6 @@ def main() -> None:
     print("\nusage_metadata:", ultimo.usage_metadata)
     print("response_metadata:", ultimo.response_metadata)
 
-
+# Punto de entrada del script
 if __name__ == "__main__":
     main()
