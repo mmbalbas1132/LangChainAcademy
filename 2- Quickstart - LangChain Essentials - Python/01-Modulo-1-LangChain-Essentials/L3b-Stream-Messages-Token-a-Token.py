@@ -21,10 +21,11 @@ from langchain.agents import create_agent
 
 load_dotenv()
 
+#En Windows, la consola no soporta UTF-8 por defecto. Esto evita errores de codificación.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-
+# main: crea un agente y lo ejecuta en modo streaming token a token.
 def main() -> None:
     agent = create_agent(
         model="deepseek-chat",

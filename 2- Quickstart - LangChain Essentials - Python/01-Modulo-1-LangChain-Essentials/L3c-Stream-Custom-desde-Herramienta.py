@@ -32,17 +32,19 @@ from sql_db import SQLDatabase  # noqa: E402
 
 load_dotenv()
 
+
+# En Windows, la consola de Python no soporta UTF-8 por defecto. Esto evita errores
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-
+# @dataclass es opcional, pero ayuda a que el IDE sepa qué atributos tiene el contexto de ejecución.
 @dataclass
 class RuntimeContext:
     """Contexto de ejecución: la base de datos que usa la herramienta."""
 
     db: SQLDatabase
 
-
+# @tool es un decorador que registra la función como herramienta para el agente. El modelo ve su nombre, descripción y argumentos.
 @tool
 def contar_filas(tabla: str) -> str:
     """Cuenta las filas de una tabla de la base de datos.
