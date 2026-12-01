@@ -21,6 +21,8 @@ from langchain_core.messages import HumanMessage
 
 load_dotenv()  # carga DEEPSEEK_API_KEY desde el .env
 
+
+# En Windows, la salida estándar no es UTF-8 por defecto. Esto puede causar errores
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
