@@ -22,10 +22,11 @@ from langchain.agents import create_agent
 
 load_dotenv()
 
+# En Windows, la consola no soporta UTF-8 por defecto. Esto fuerza a Python a usar UTF-8 en la salida estándar.
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
-
+# main es la función principal del script. Crea un agente y lo invoca con distintos formatos de mensaje.
 def main() -> None:
     agent = create_agent(
         model="deepseek-chat",
