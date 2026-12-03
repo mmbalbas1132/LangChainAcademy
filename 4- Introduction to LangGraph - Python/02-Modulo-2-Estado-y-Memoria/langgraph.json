@@ -1,0 +1,7 @@
+{
+  "graphs": {
+    "chatbot": "./chatbot_con_resumen.py:graph"
+  },
+  "env": "../../.env",
+  "dependencies": ["."]
+}

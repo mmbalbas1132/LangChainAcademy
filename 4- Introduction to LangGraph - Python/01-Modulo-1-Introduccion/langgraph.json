@@ -1,0 +1,9 @@
+{
+  "graphs": {
+    "simple_graph": "./L2-Grafo-Simple.py:graph",
+    "router": "./L5-Router.py:graph",
+    "agent": "./L6-Agente-ReAct.py:graph"
+  },
+  "env": "../../.env",
+  "dependencies": ["."]
+}

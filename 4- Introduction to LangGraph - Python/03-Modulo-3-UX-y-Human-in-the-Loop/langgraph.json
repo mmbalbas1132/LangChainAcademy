@@ -1,0 +1,8 @@
+{
+  "graphs": {
+    "agent": "./agente_aritmetico.py:graph",
+    "dynamic_breakpoints": "./L4a-Breakpoint-Dinamico-NodeInterrupt.py:graph"
+  },
+  "env": "../../.env",
+  "dependencies": ["."]
+}
